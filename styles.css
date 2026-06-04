@@ -1,0 +1,279 @@
+/* ---- Basic reset so every browser starts the same ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0e0e10;
+  color: #f2f2f2;
+  line-height: 1.6;
+}
+
+/* ---- Navigation bar (uses flexbox to sit logo left, links right) ---- */
+header {
+  background-color: #161618;
+  border-bottom: 1px solid #2a2a2e;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #4ade80;
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+}
+
+nav ul li a {
+  color: #f2f2f2;
+  text-decoration: none;
+  transition: color 0.2s ease;   /* smooth colour change on hover */
+}
+
+nav ul li a:hover {
+  color: #4ade80;
+}
+
+/* ---- Hero section on the home page ---- */
+.hero {
+  text-align: center;
+  padding: 90px 20px 60px;
+  animation: fadeIn 0.8s ease;   /* gentle fade when the page loads */
+}
+
+.hero h1 {
+  font-size: 64px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.tagline {
+  font-size: 22px;
+  color: #4ade80;
+  margin-bottom: 20px;
+}
+
+.pitch {
+  max-width: 620px;
+  margin: 0 auto 30px;
+  color: #c4c4c4;
+}
+
+/* ---- Shared button style ---- */
+.button {
+  display: inline-block;
+  background-color: #4ade80;
+  color: #0e0e10;
+  font-weight: bold;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: #38c46b;
+  transform: translateY(-2px);   /* tiny lift on hover */
+}
+
+/* ---- Feature cards (flexbox row that wraps on small screens) ---- */
+.features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px 20px 80px;
+}
+
+.card {
+  background-color: #161618;
+  border: 1px solid #2a2a2e;
+  border-radius: 8px;
+  padding: 26px;
+  width: 280px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #4ade80;
+}
+
+.card h2 {
+  color: #4ade80;
+  margin-bottom: 10px;
+}
+
+/* ---- Forms (contact + waitlist) ---- */
+.form-section {
+  max-width: 480px;
+  margin: 60px auto;
+  padding: 0 20px;
+  animation: fadeIn 0.8s ease;
+}
+
+.form-section h1 {
+  margin-bottom: 8px;
+}
+
+.form-section p {
+  color: #c4c4c4;
+  margin-bottom: 24px;
+}
+
+form label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  background-color: #161618;
+  border: 1px solid #2a2a2e;
+  border-radius: 6px;
+  color: #f2f2f2;
+  font-size: 15px;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #4ade80;
+}
+
+.radio-question {
+  margin: 20px 0 6px;
+  font-weight: bold;
+  color: #f2f2f2;
+}
+
+.radio-line {
+  display: block;
+  font-weight: normal;
+  margin: 6px 0;
+}
+
+.radio-line input {
+  width: auto;       /* stop the radio dot stretching full width */
+  margin-right: 8px;
+}
+
+form .button {
+  margin-top: 22px;
+}
+
+/* ---- Error message text ---- */
+.error {
+  color: #ff6b6b;
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ---- Footer ---- */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #777;
+  border-top: 1px solid #2a2a2e;
+}
+
+/* ---- Tech news page (Task 3) ---- */
+.tech-section {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 0 20px;
+  animation: fadeIn 0.8s ease;
+}
+
+.tech-section > p {
+  color: #c4c4c4;
+  margin-bottom: 24px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.filter-row input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.article-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.article-card {
+  background-color: #161618;
+  border: 1px solid #2a2a2e;
+  border-radius: 8px;
+  width: 300px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-5px);
+  border-color: #4ade80;
+}
+
+.article-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.article-body {
+  padding: 16px;
+}
+
+.article-body h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.article-body p {
+  color: #c4c4c4;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.read-link {
+  color: #4ade80;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+/* ---- The fade-in animation used above ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - AUTOMATIC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">AUTOMATIC</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="waitlist.html">Waitlist</a></li>
+        <li><a href="tech.html">Tech</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h1>Get in touch</h1>
+      <p>Questions about AUTOMATIC? Send us a message.</p>
+
+      <!-- novalidate turns off the browser's default checks so our own JS runs -->
+      <form id="contactForm" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Type your message"></textarea>
+
+        <!-- this paragraph fills with an error message if something is wrong -->
+        <p id="contactError" class="error"></p>
+
+        <button type="submit" class="button">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AUTOMATIC. A concept project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waitlist - AUTOMATIC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">AUTOMATIC</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="waitlist.html">Waitlist</a></li>
+        <li><a href="tech.html">Tech</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h1>Join the waitlist</h1>
+      <p>Be one of the first to let your life run itself.</p>
+
+      <form id="waitlistForm" novalidate>
+        <label for="waitEmail">Email</label>
+        <input type="email" id="waitEmail" name="waitEmail" placeholder="you@example.com">
+
+        <!-- Radio buttons: both share name="updates" so only one can be picked.
+             The first one has "checked" so one is always selected by default. -->
+        <p class="radio-question">Would you like to receive updates?</p>
+        <label class="radio-line">
+          <input type="radio" name="updates" value="Yes" checked> Yes, keep me posted
+        </label>
+        <label class="radio-line">
+          <input type="radio" name="updates" value="No"> No thanks
+        </label>
+
+        <p id="waitError" class="error"></p>
+
+        <button type="submit" class="button">Join now</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AUTOMATIC. A concept project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News - AUTOMATIC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">AUTOMATIC</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="waitlist.html">Waitlist</a></li>
+        <li><a href="tech.html">Tech</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tech-section">
+      <h1>Latest in tech</h1>
+      <p>The newest advancements from around the world, pulled live.</p>
+
+      <!-- Filter box (brownie points). Type a word, hit Search. -->
+      <div class="filter-row">
+        <input type="text" id="searchInput" placeholder="Filter by keyword (e.g. AI, space, robot)">
+        <button id="searchBtn" class="button">Search</button>
+      </div>
+
+      <!-- The articles get added inside here by JavaScript -->
+      <div id="articles" class="article-grid">
+        <p id="status">Loading latest news...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AUTOMATIC. A concept project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
