@@ -16,20 +16,20 @@ if (contactForm) {
 
     // rule 1: no field can be empty
     if (name === "" || email === "" || message === "") {
-      errorBox.textContent = "Please fill in every field.";
+      errorBox.textContent = "yo, fill in every field. liek all of them.";
       return;
     }
 
     // rule 2: the email must look like an email.
     // includes() just checks the text contains an "@" and a "."
     if (!email.includes("@") || !email.includes(".")) {
-      errorBox.textContent = "Please enter a valid email address.";
+      errorBox.textContent = "ts email looks dum, try a real one.";
       return;
     }
 
     // if we got here, everything is fine
     errorBox.textContent = "";
-    alert("Thanks " + name + "! Your message has been sent.");
+    alert("ayy thanks " + name + "! msg sent fr.");
     contactForm.reset(); // clears the form
   });
 }
@@ -49,13 +49,13 @@ if (waitlistForm) {
 
     // the email still has to be valid
     if (email === "" || !email.includes("@") || !email.includes(".")) {
-      errorBox.textContent = "Please enter a valid email address.";
+      errorBox.textContent = "ts email looks dum, try a real one.";
       return;
     }
 
     // show the user's inputs using alert(), as the task asks
     errorBox.textContent = "";
-    alert("You're on the list!\nEmail: " + email + "\nReceive updates: " + updates);
+    alert("ur on the list fr!\nemail: " + email + "\nupdates: " + updates);
     waitlistForm.reset();
   });
 }
@@ -82,7 +82,7 @@ if (articlesBox) {
   //   category = which HN tag to request (front_page / story / show_hn / ask_hn)
   //   search   = optional keyword (uses the API's ?query= parameter)
   function loadNews(category, search) {
-    articlesBox.innerHTML = "<p>Loading latest stories...</p>";
+    articlesBox.innerHTML = "<p>loading... hold up</p>";
 
     // search endpoint = ranked by relevance; default = ranked by date.
     var base = search ? "https://hn.algolia.com/api/v1/search"
@@ -106,7 +106,7 @@ if (articlesBox) {
         var hits = (data.hits || []).filter(function (h) { return h.title; });
 
         if (hits.length === 0) {
-          articlesBox.innerHTML = "<p>No stories found. Try another keyword or category.</p>";
+          articlesBox.innerHTML = "<p>no stories found... ts keyword is too niche fr. try another one.</p>";
           return;
         }
 
@@ -153,8 +153,8 @@ if (articlesBox) {
         // textContent (not innerHTML) so the error text is never parsed as markup.
         articlesBox.innerHTML = "";
         var p = document.createElement("p");
-        p.textContent = "Could not load stories right now (" +
-          (err && err.message ? err.message : "network error") + "). Please try again.";
+        p.textContent = "couldnt load stories rn (" +
+          (err && err.message ? err.message : "network error") + "). ts happens, try again.";
         articlesBox.appendChild(p);
       });
   }
