@@ -23,23 +23,31 @@
   <main>
     <section class="tech-section">
       <h1>Latest in tech</h1>
-      <p>The newest advancements from around the world, pulled live.</p>
+      <p>The newest advancements from around the world, pulled live from Hacker News.</p>
 
-      <!-- Filter box (brownie points). Type a word, hit Search. -->
+      <!-- Two filters for brownie points:
+           1) a category dropdown (changes which API tag we request)
+           2) a keyword search box (uses the API's ?query= parameter) -->
       <div class="filter-row">
-        <input type="text" id="searchInput" placeholder="Filter by keyword (e.g. AI, space, robot)">
+        <select id="categorySelect">
+          <option value="front_page">Front Page</option>
+          <option value="story">Newest Stories</option>
+          <option value="show_hn">Show HN</option>
+          <option value="ask_hn">Ask HN</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="Search by keyword (e.g. AI, rust, space)">
         <button id="searchBtn" class="button">Search</button>
       </div>
 
-      <!-- The articles get added inside here by JavaScript -->
+      <!-- The story cards get added inside here by JavaScript -->
       <div id="articles" class="article-grid">
-        <p id="status">Loading latest news...</p>
+        <p>Loading latest stories...</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 AUTOMATIC. A concept project.</p>
+    <p>&copy; 2026 AUTOMATIC. A concept project. Data: Hacker News (Algolia API).</p>
   </footer>
 
   <script src="script.js"></script>
