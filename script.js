@@ -46,6 +46,40 @@ if (contactBox) {
   var contactError = document.getElementById("contactError");
   var myMessages = document.getElementById("myMessages");
   var me = null; // filled in once we know who is logged in
+  var socket = null; // the live websocket connection (opened after login check)
+
+  // open a websocket back to the same server. unlike fetch there is no
+  // request/response pair — either side can send whenever it wants.
+  function openSocket() {
+    var proto = location.protocol === "https:" ? "wss://" : "ws://";
+    socket = new WebSocket(proto + location.host);
+
+    socket.addEventListener("message", function (event) {
+      var data;
+      try {
+        data = JSON.parse(event.data);
+      } catch (e) {
+        return; // ignore anything that is not valid json
+      }
+      if (data.type === "note-updated") {
+        // ANY tab updated a message -> the server pushed it to everyone.
+        // reload the list so this page reflects it instantly.
+        loadMessages();
+      }
+      if (data.type === "error") {
+        contactError.textContent = data.error || "something went wrong over the socket";
+      }
+    });
+
+    socket.addEventListener("error", function () {
+      contactError.textContent = "live connection failed — is the backend running?";
+    });
+
+    socket.addEventListener("close", function () {
+      // if the server restarts, fall back gracefully instead of dying quietly
+      contactError.textContent = "live connection dropped — refresh the page to reconnect.";
+    });
+  }
 
   // re-fetch this user's messages and rebuild the list.
   // Built with DOM methods + textContent so message text is always treated
@@ -76,10 +110,14 @@ if (contactBox) {
         editBtn.addEventListener("click", function () {
           var newText = prompt("new version of ur message:", m.text);
           if (newText === null || newText.trim() === "") return;
-          // UPDATE /notes/:id — the route name the assignment asked for
-          api("PUT", "/notes/" + m._id, { text: newText.trim() })
-            .then(loadMessages)
-            .catch(function (err) { contactError.textContent = err.message; });
+          // ws branch: the update goes over the websocket instead of
+          // PUT /notes/:id. no .then() — the server's "note-updated"
+          // broadcast (handled in openSocket) is what refreshes the list.
+          if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ type: "update-note", id: m._id, text: newText.trim() }));
+          } else {
+            contactError.textContent = "live connection not open — refresh the page.";
+          }
         });
 
         var delBtn = document.createElement("button");
@@ -113,6 +151,7 @@ if (contactBox) {
     document.getElementById("sendingAs").textContent = "sending as " + me.username;
     contactBox.hidden = false;
     loadMessages();
+    openSocket(); // logged in -> start the live connection
   }).catch(function (err) {
     contactGate.hidden = false;
     contactGate.querySelector("p").textContent = err.message;
