@@ -16,23 +16,27 @@
         <li><a href="contact.html">Contact</a></li>
         <li><a href="waitlist.html">Waitlist</a></li>
         <li><a href="tech.html">Tech</a></li>
+        <li><a href="account.html">Account</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section class="form-section">
+    <!-- shown if the visitor is not logged in (script.js decides) -->
+    <section class="form-section" id="contactGate" hidden>
+      <h1>yo, hold up</h1>
+      <p>messaging us is members-only now. make an account first, takes liek 10 seconds.</p>
+      <a href="account.html" class="button">go make one</a>
+    </section>
+
+    <!-- shown if the visitor IS logged in -->
+    <section class="form-section" id="contactBox" hidden>
       <h1>yo, talk to us</h1>
       <p>got questions abt ts? hit us up. we read everything (literally everything, ts is what we do).</p>
+      <p class="meta" id="sendingAs"></p>
 
       <!-- novalidate turns off the browser's default checks so our own JS runs -->
       <form id="contactForm" novalidate>
-        <label for="name">name</label>
-        <input type="text" id="name" name="name" placeholder="ur name">
-
-        <label for="email">email</label>
-        <input type="email" id="email" name="email" placeholder="u@example.com">
-
         <label for="message">message</label>
         <textarea id="message" name="message" rows="5" placeholder="say whatever, fr"></textarea>
 
@@ -41,6 +45,11 @@
 
         <button type="submit" class="button">send it</button>
       </form>
+
+      <!-- everything this account has sent, loaded from the API.
+           each message gets an edit + delete button next to it. -->
+      <h2 class="form-subhead">ur messages</h2>
+      <div id="myMessages"></div>
     </section>
   </main>
 

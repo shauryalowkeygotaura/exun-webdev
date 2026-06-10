@@ -16,12 +16,27 @@
         <li><a href="contact.html">Contact</a></li>
         <li><a href="waitlist.html">Waitlist</a></li>
         <li><a href="tech.html">Tech</a></li>
+        <li><a href="account.html">Account</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section class="form-section">
+    <!-- shown if the visitor is not logged in (script.js decides) -->
+    <section class="form-section" id="waitlistGate" hidden>
+      <h1>members only</h1>
+      <p>the waitlist is locked behind an account now. exclusivity or whatever, fr.</p>
+      <a href="account.html" class="button">make an account</a>
+    </section>
+
+    <!-- shown if they are logged in AND already joined -->
+    <section class="form-section" id="alreadyOnBox" hidden>
+      <h1>ur already in</h1>
+      <p id="alreadyOnText">relax, ur spot on the list is safe.</p>
+    </section>
+
+    <!-- shown if they are logged in and have NOT joined yet -->
+    <section class="form-section" id="waitlistBox" hidden>
       <h1>get on the list</h1>
       <p>be liek... one of the first to let ur life run itself. ts is gonna be huge fr.</p>
 

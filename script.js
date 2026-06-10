@@ -1,62 +1,293 @@
-// This one file handles both forms. Each "if" below only runs on the page
-// where that form actually exists, so the same script works everywhere.
+// This one file handles every page. Each "if" block below only runs on the
+// page where that element actually exists, so the same script works everywhere.
 
-// ---------- CONTACT FORM ----------
-var contactForm = document.getElementById("contactForm");
-
-if (contactForm) {
-  contactForm.addEventListener("submit", function (event) {
-    event.preventDefault(); // stop the page from reloading so we can check first
-
-    // read what the user typed (.trim() removes blank spaces at the start/end)
-    var name = document.getElementById("name").value.trim();
-    var email = document.getElementById("email").value.trim();
-    var message = document.getElementById("message").value.trim();
-    var errorBox = document.getElementById("contactError");
-
-    // rule 1: no field can be empty
-    if (name === "" || email === "" || message === "") {
-      errorBox.textContent = "yo, fill in every field. liek all of them.";
-      return;
+// ---------- tiny API helper ----------
+// All our backend routes live under /api and speak JSON, so one helper
+// covers every call. It throws on a non-2xx status with the server's own
+// error message, which lets the page code just .catch() and display it.
+function api(method, path, body) {
+  return fetch("/api" + path, {
+    method: method,
+    headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function (response) {
+    return response.json().then(function (data) {
+      if (!response.ok) {
+        throw new Error(data.error || "request failed (" + response.status + ")");
+      }
+      return data;
+    });
+  }).catch(function (err) {
+    // fetch only rejects on network-level failures (server not running,
+    // opened as a plain file, etc.) — give a useful hint for that case.
+    if (err instanceof TypeError || err instanceof SyntaxError) {
+      throw new Error("cant reach the backend... run `npm start` and open http://localhost:3000");
     }
-
-    // rule 2: the email must look like an email.
-    // includes() just checks the text contains an "@" and a "."
-    if (!email.includes("@") || !email.includes(".")) {
-      errorBox.textContent = "ts email looks dum, try a real one.";
-      return;
-    }
-
-    // if we got here, everything is fine
-    errorBox.textContent = "";
-    alert("ayy thanks " + name + "! msg sent fr.");
-    contactForm.reset(); // clears the form
+    throw err;
   });
 }
 
-// ---------- WAITLIST FORM ----------
-var waitlistForm = document.getElementById("waitlistForm");
+// asks the server who is logged in. resolves with the user, or null.
+function whoAmI() {
+  return api("GET", "/auth/me")
+    .then(function (data) { return data.user; })
+    .catch(function (err) {
+      // "u gotta log in first" is a normal answer here, not a failure
+      if (err.message.indexOf("cant reach the backend") === 0) throw err;
+      return null;
+    });
+}
 
-if (waitlistForm) {
-  waitlistForm.addEventListener("submit", function (event) {
-    event.preventDefault();
+// ---------- CONTACT PAGE (login-gated message CRUD) ----------
+var contactBox = document.getElementById("contactBox");
 
-    var email = document.getElementById("waitEmail").value.trim();
-    var errorBox = document.getElementById("waitError");
+if (contactBox) {
+  var contactGate = document.getElementById("contactGate");
+  var contactError = document.getElementById("contactError");
+  var myMessages = document.getElementById("myMessages");
+  var me = null; // filled in once we know who is logged in
 
-    // find which radio button is selected (one always is, thanks to "checked")
-    var updates = document.querySelector('input[name="updates"]:checked').value;
+  // re-fetch this user's messages and rebuild the list.
+  // Built with DOM methods + textContent so message text is always treated
+  // as plain data, never parsed as HTML (no XSS).
+  function loadMessages() {
+    api("GET", "/message/" + me.id).then(function (data) {
+      myMessages.innerHTML = "";
 
-    // the email still has to be valid
-    if (email === "" || !email.includes("@") || !email.includes(".")) {
-      errorBox.textContent = "ts email looks dum, try a real one.";
+      if (data.messages.length === 0) {
+        myMessages.textContent = "nothing yet. send ur first one.";
+        return;
+      }
+
+      data.messages.forEach(function (m) {
+        var row = document.createElement("div");
+        row.className = "message-row";
+
+        var text = document.createElement("p");
+        text.textContent = m.text;
+
+        var meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = new Date(m.createdAt).toLocaleString();
+
+        var editBtn = document.createElement("button");
+        editBtn.className = "mini-button";
+        editBtn.textContent = "edit";
+        editBtn.addEventListener("click", function () {
+          var newText = prompt("new version of ur message:", m.text);
+          if (newText === null || newText.trim() === "") return;
+          // UPDATE /notes/:id — the route name the assignment asked for
+          api("PUT", "/notes/" + m._id, { text: newText.trim() })
+            .then(loadMessages)
+            .catch(function (err) { contactError.textContent = err.message; });
+        });
+
+        var delBtn = document.createElement("button");
+        delBtn.className = "mini-button";
+        delBtn.textContent = "delete";
+        delBtn.addEventListener("click", function () {
+          if (!confirm("delete ts message fr?")) return;
+          api("DELETE", "/message/" + m._id)
+            .then(loadMessages)
+            .catch(function (err) { contactError.textContent = err.message; });
+        });
+
+        row.appendChild(text);
+        row.appendChild(meta);
+        row.appendChild(editBtn);
+        row.appendChild(delBtn);
+        myMessages.appendChild(row);
+      });
+    }).catch(function (err) {
+      myMessages.textContent = err.message;
+    });
+  }
+
+  // decide which section to show: the form (logged in) or the gate (not)
+  whoAmI().then(function (user) {
+    if (!user) {
+      contactGate.hidden = false;
+      return;
+    }
+    me = user;
+    document.getElementById("sendingAs").textContent = "sending as " + me.username;
+    contactBox.hidden = false;
+    loadMessages();
+  }).catch(function (err) {
+    contactGate.hidden = false;
+    contactGate.querySelector("p").textContent = err.message;
+  });
+
+  document.getElementById("contactForm").addEventListener("submit", function (event) {
+    event.preventDefault(); // stop the page from reloading so we can fetch instead
+
+    var messageInput = document.getElementById("message");
+    var text = messageInput.value.trim();
+
+    if (text === "") {
+      contactError.textContent = "yo, u gotta actually type something.";
       return;
     }
 
-    // show the user's inputs using alert(), as the task asks
-    errorBox.textContent = "";
-    alert("ur on the list fr!\nemail: " + email + "\nupdates: " + updates);
-    waitlistForm.reset();
+    api("POST", "/message", { text: text }).then(function () {
+      contactError.textContent = "";
+      messageInput.value = "";
+      loadMessages(); // show the new message in the list right away
+    }).catch(function (err) {
+      contactError.textContent = err.message;
+    });
+  });
+}
+
+// ---------- WAITLIST PAGE (login-gated) ----------
+var waitlistBox = document.getElementById("waitlistBox");
+
+if (waitlistBox) {
+  var waitlistGate = document.getElementById("waitlistGate");
+  var alreadyOnBox = document.getElementById("alreadyOnBox");
+  var waitError = document.getElementById("waitError");
+
+  whoAmI().then(function (user) {
+    if (!user) {
+      waitlistGate.hidden = false;
+      return;
+    }
+    // logged in -> check if they already joined
+    api("GET", "/waitlist/me").then(function (data) {
+      if (data.entry) {
+        alreadyOnBox.hidden = false;
+        document.getElementById("alreadyOnText").textContent =
+          "relax " + user.username + ", ur spot is safe (joined as " + data.entry.email + ").";
+      } else {
+        waitlistBox.hidden = false;
+        document.getElementById("waitEmail").value = user.email; // nice default
+      }
+    });
+  }).catch(function (err) {
+    waitlistGate.hidden = false;
+    waitlistGate.querySelector("p").textContent = err.message;
+  });
+
+  document.getElementById("waitlistForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var email = document.getElementById("waitEmail").value.trim();
+    // find which radio button is selected (one always is, thanks to "checked")
+    var updates = document.querySelector('input[name="updates"]:checked').value;
+
+    if (email === "" || !email.includes("@") || !email.includes(".")) {
+      waitError.textContent = "ts email looks dum, try a real one.";
+      return;
+    }
+
+    api("POST", "/waitlist", { email: email, updates: updates }).then(function () {
+      waitlistBox.hidden = true;
+      alreadyOnBox.hidden = false;
+      document.getElementById("alreadyOnText").textContent =
+        "ur on the list fr! email: " + email + " · updates: " + updates;
+    }).catch(function (err) {
+      waitError.textContent = err.message;
+    });
+  });
+}
+
+// ---------- ACCOUNT PAGE (register / login / profile CRUD) ----------
+var loggedOutBox = document.getElementById("loggedOutBox");
+
+if (loggedOutBox) {
+  var checking = document.getElementById("accountChecking");
+  var loggedInBox = document.getElementById("loggedInBox");
+
+  // fill the profile card + edit form with the current values
+  function showProfile(user) {
+    var info = document.getElementById("profileInfo");
+    info.innerHTML = "";
+    [
+      "username: " + user.username,
+      "email: " + user.email,
+      "bio: " + (user.bio || "(empty, mysterious)"),
+      "gender: " + (user.gender || "(not saying)")
+    ].forEach(function (line) {
+      var p = document.createElement("p");
+      p.textContent = line;
+      info.appendChild(p);
+    });
+
+    document.getElementById("editUsername").value = user.username;
+    document.getElementById("editBio").value = user.bio;
+    document.getElementById("editGender").value = user.gender;
+  }
+
+  whoAmI().then(function (user) {
+    checking.hidden = true;
+    if (user) {
+      showProfile(user);
+      loggedInBox.hidden = false;
+    } else {
+      loggedOutBox.hidden = false;
+    }
+  }).catch(function (err) {
+    checking.querySelector("h1").textContent = "uh oh";
+    checking.querySelector("p").textContent = err.message;
+  });
+
+  // CREATE account
+  document.getElementById("registerForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    api("POST", "/auth/register", {
+      username: document.getElementById("regUsername").value.trim(),
+      email: document.getElementById("regEmail").value.trim(),
+      password: document.getElementById("regPassword").value,
+      bio: document.getElementById("regBio").value.trim(),
+      gender: document.getElementById("regGender").value.trim()
+    }).then(function () {
+      location.reload(); // reload -> the whoAmI() check now shows the profile
+    }).catch(function (err) {
+      document.getElementById("registerError").textContent = err.message;
+    });
+  });
+
+  // log in
+  document.getElementById("loginForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    api("POST", "/auth/login", {
+      email: document.getElementById("loginEmail").value.trim(),
+      password: document.getElementById("loginPassword").value
+    }).then(function () {
+      location.reload();
+    }).catch(function (err) {
+      document.getElementById("loginError").textContent = err.message;
+    });
+  });
+
+  // UPDATE profile
+  document.getElementById("profileForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    api("PUT", "/auth/me", {
+      username: document.getElementById("editUsername").value.trim(),
+      bio: document.getElementById("editBio").value.trim(),
+      gender: document.getElementById("editGender").value.trim()
+    }).then(function (data) {
+      showProfile(data.user);
+      document.getElementById("profileError").textContent = "saved fr.";
+    }).catch(function (err) {
+      document.getElementById("profileError").textContent = err.message;
+    });
+  });
+
+  // log out
+  document.getElementById("logoutBtn").addEventListener("click", function () {
+    api("POST", "/auth/logout").then(function () { location.reload(); });
+  });
+
+  // DELETE account (and everything it owns)
+  document.getElementById("deleteBtn").addEventListener("click", function () {
+    if (!confirm("delete ur whole account? messages n waitlist spot go too. ts is final.")) return;
+    api("DELETE", "/auth/me").then(function () {
+      location.reload();
+    }).catch(function (err) {
+      document.getElementById("accountError").textContent = err.message;
+    });
   });
 }
 

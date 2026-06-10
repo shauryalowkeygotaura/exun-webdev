@@ -304,6 +304,79 @@ footer {
   text-decoration: underline;
 }
 
+/* ---- Account + message list (assignment 2) ---- */
+.form-subhead {
+  margin: 36px 0 4px;
+  font-size: 20px;
+  color: #4ade80;
+}
+
+/* the profile card on the account page */
+.profile-info {
+  background-color: #161618;
+  border: 1px solid #2a2a2e;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 10px;
+}
+
+.profile-info p {
+  margin-bottom: 4px;
+  color: #f2f2f2;
+}
+
+.account-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* the red "delete account" variant of the shared button */
+.button.danger {
+  background-color: #ff6b6b;
+}
+
+.button.danger:hover {
+  background-color: #e35555;
+}
+
+/* one row per sent message on the contact page */
+.message-row {
+  background-color: #161618;
+  border: 1px solid #2a2a2e;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.message-row p {
+  margin-bottom: 6px;
+  color: #f2f2f2;
+}
+
+.message-row .meta {
+  color: #8a8a8a;
+  font-size: 13px;
+}
+
+/* small edit/delete buttons inside a message row */
+.mini-button {
+  background: none;
+  border: 1px solid #2a2a2e;
+  border-radius: 6px;
+  color: #c4c4c4;
+  padding: 4px 12px;
+  margin-right: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.mini-button:hover {
+  border-color: #4ade80;
+  color: #4ade80;
+}
+
 /* ---- The fade-in animation used above ---- */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }

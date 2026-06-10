@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account - AUTOMATIC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">AUTOMATIC</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="waitlist.html">Waitlist</a></li>
+        <li><a href="tech.html">Tech</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- shown while script.js asks the server who we are -->
+    <section class="form-section" id="accountChecking">
+      <h1>hold up</h1>
+      <p>checking if we know u...</p>
+    </section>
+
+    <!-- ========== LOGGED OUT: register or log in ========== -->
+    <section class="form-section" id="loggedOutBox" hidden>
+      <h1>who tf are u</h1>
+      <p>u need an account now. messages n the waitlist are members-only, ts got serious.</p>
+
+      <h2 class="form-subhead">new here? sign up</h2>
+      <form id="registerForm" novalidate>
+        <label for="regUsername">username</label>
+        <input type="text" id="regUsername" placeholder="ur handle">
+
+        <label for="regEmail">email</label>
+        <input type="email" id="regEmail" placeholder="u@example.com">
+
+        <label for="regPassword">password</label>
+        <input type="password" id="regPassword" placeholder="6+ chars, dont use 123456 pls">
+
+        <label for="regBio">bio (optional)</label>
+        <textarea id="regBio" rows="2" placeholder="say something abt urself"></textarea>
+
+        <label for="regGender">gender (optional)</label>
+        <input type="text" id="regGender" placeholder="whatever u want here">
+
+        <p id="registerError" class="error"></p>
+        <button type="submit" class="button">make my account</button>
+      </form>
+
+      <h2 class="form-subhead">already one of us? log in</h2>
+      <form id="loginForm" novalidate>
+        <label for="loginEmail">email</label>
+        <input type="email" id="loginEmail" placeholder="u@example.com">
+
+        <label for="loginPassword">password</label>
+        <input type="password" id="loginPassword" placeholder="ur password">
+
+        <p id="loginError" class="error"></p>
+        <button type="submit" class="button">log me in</button>
+      </form>
+    </section>
+
+    <!-- ========== LOGGED IN: view + edit + delete the account ========== -->
+    <section class="form-section" id="loggedInBox" hidden>
+      <h1>ur account</h1>
+      <!-- script.js fills this with the profile -->
+      <div id="profileInfo" class="profile-info"></div>
+
+      <h2 class="form-subhead">edit ur stuff</h2>
+      <form id="profileForm" novalidate>
+        <label for="editUsername">username</label>
+        <input type="text" id="editUsername">
+
+        <label for="editBio">bio</label>
+        <textarea id="editBio" rows="2"></textarea>
+
+        <label for="editGender">gender</label>
+        <input type="text" id="editGender">
+
+        <p id="profileError" class="error"></p>
+        <button type="submit" class="button">save changes</button>
+      </form>
+
+      <div class="account-actions">
+        <button id="logoutBtn" class="button">log out</button>
+        <button id="deleteBtn" class="button danger">delete my account fr</button>
+      </div>
+      <p id="accountError" class="error"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AUTOMATIC. a concept project. ts is not a real product, dw.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
