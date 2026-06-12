@@ -1,64 +1,62 @@
-# AUTOMATIC — Exun Web Dev Induction
+# AUTOMATIC — exun webdev induction
 
-yo. ts is a promo site for **AUTOMATIC**, a wearable that sees, hears, smells and
-tastes everything u do until it can liek... run ur whole life for u. sounds dum?
-thats the point. its a concept, dw.
+yo. ts is a promo site for AUTOMATIC, a wearable that sees hears smells and
+tastes everything u do until it can liek run ur whole life for u. sounds dum?
+thats the point, its a concept dw.
 
-frontend: plain **HTML / CSS / JS**, zero frameworks. backend (assignment 2):
-**Node + Express + MongoDB** REST API.
-
-## whats inside
-| file | what it does |
-|------|--------------|
-| `index.html` `contact.html` `waitlist.html` | the startup site (task 2) — contact + waitlist now talk to the API |
-| `account.html` | register / login / edit profile / delete account (assignment 2 auth) |
-| `tech.html` | live hacker news feed w/ category + keyword filters (task 3) |
-| `mockup1.html` `mockup2.html` | the 2 mockup recreations, self-contained (task 1) |
-| `styles.css` + `script.js` | all the shared styling n logic |
-| `server.js` `models.js` `routes/` | the Express + mongoose backend |
+frontend is plain html/css/js, no frameworks. backend (assignment 2) is
+node + express + mongodb.
 
 ## run it
+
 ```
 npm install
 npm start
 ```
-then open **http://localhost:3000**. thats it fr — with no config it spins up an
-in-memory MongoDB (real mongo, zero setup, data resets on restart). want
-persistent data? copy `.env.example` to `.env` and drop in a MongoDB Atlas
-`MONGODB_URI`.
 
-## the API
-everything lives under `/api` and speaks JSON. login state is a session cookie.
+then open http://localhost:3000 and thats it fr. no config needed — it spins up
+an in-memory mongo by itself (real mongo, data just resets on restart). if u
+want persistent data copy `.env.example` to `.env` and drop a MongoDB Atlas
+`MONGODB_URI` in there.
 
-### messages (contact page)
-| route | what |
-|-------|------|
-| `POST /api/message` | **C**reate a message |
-| `GET /api/message/:id` | **R**ead all messages sent by user `:id` |
-| `PUT /api/notes/:id` | **U**pdate message `:id` (route name straight from the assignment) |
-| `DELETE /api/message/:id` | **D**elete message `:id` |
+## whats what
 
-### auth (account page) — required for messages + waitlist
-| route | what |
-|-------|------|
-| `POST /api/auth/register` | **C**reate an account (username, email, password + optional bio/gender) |
-| `POST /api/auth/login` / `POST /api/auth/logout` | session in / session out |
-| `GET /api/auth/me` | **R**ead ur profile |
-| `PUT /api/auth/me` | **U**pdate username / bio / gender |
-| `DELETE /api/auth/me` | **D**elete the account + everything it owns |
+- `index.html` / `contact.html` / `waitlist.html` — the actual site (task 2). contact + waitlist talk to the api now
+- `account.html` — register / login / edit profile / delete account (assignment 2 auth)
+- `tech.html` — live hacker news feed with category + keyword filters (task 3)
+- `mockup1.html` / `mockup2.html` — the 2 mockup recreations, self contained (task 1)
+- `styles.css` + `script.js` — shared styling n logic
+- `server.js`, `models.js`, `routes/` — the backend
 
-### waitlist (members only now)
-| route | what |
-|-------|------|
-| `POST /api/waitlist` | join the list (one spot per account) |
-| `GET /api/waitlist/me` | check if ur already on it |
+## the api
 
-passwords are bcrypt-hashed, sessions are httpOnly cookies, and update/delete
+everything lives under `/api` and speaks json. login state is a session cookie.
+
+messages (contact page):
+
+- `POST /api/message` — send one
+- `GET /api/message/:id` — all messages sent by user `:id`
+- `PUT /api/notes/:id` — edit one (yes /notes — route name is straight from the assignment)
+- `DELETE /api/message/:id` — delete one
+
+auth (u need an account for messages + waitlist):
+
+- `POST /api/auth/register` — username, email, password + optional bio/gender
+- `POST /api/auth/login` / `POST /api/auth/logout` — session in, session out
+- `GET /api/auth/me` — ur profile, `PUT` it to update, `DELETE` it to nuke the account + everything it owns
+
+waitlist (members only):
+
+- `POST /api/waitlist` — join (one spot per account)
+- `GET /api/waitlist/me` — check if ur already on it
+
+passwords are bcrypt hashed, sessions are httpOnly cookies, and update/delete
 check ownership so u can only touch ur own stuff.
 
 ## bonus: websockets
-the `ws` branch does message updates over a WebSocket instead of `PUT /notes/:id`
-— edit a message in one tab and watch it change live in another. `git checkout ws`
+
+the `ws` branch does message updates over a websocket instead of `PUT /notes/:id` —
+edit a message in one tab and watch it change live in another. `git checkout ws`
 n run it the same way.
 
-apis used: [hacker news (algolia)](https://hn.algolia.com/api) — free, no key needed.
+api used for tech.html: hacker news / algolia (https://hn.algolia.com/api), free, no key needed.
