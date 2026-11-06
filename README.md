@@ -7,6 +7,12 @@ thats the point, its a concept dw.
 frontend is plain html/css/js, no frameworks. backend (assignment 2) is
 node + express + mongodb.
 
+## Quick start
+
+```bash
+git clone https://github.com/shauryalowkeygotaura/exun-webdev && cd exun-webdev && npm install && npm start
+```
+
 ## run it
 
 ```
